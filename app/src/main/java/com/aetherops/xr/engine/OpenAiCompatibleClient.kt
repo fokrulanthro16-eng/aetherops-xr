@@ -24,11 +24,12 @@ class OpenAiCompatibleClient {
         settings: LlmSettings,
         scenario: ScenarioDefinition,
         template: ScenarioStepTemplate,
-    ): ScenarioStepTemplate? = withContext(Dispatchers.IO) {
+    ): ScenarioStepTemplate? {
         if (!settings.useLiveLlm || settings.apiKey.isBlank() || settings.endpointUrl.isBlank()) {
-            return@withContext null
+            return null
         }
-        runCatching {
+        return withContext(Dispatchers.IO) {
+            runCatching {
             val url = URL(settings.endpointUrl.trim())
             val conn = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "POST"
@@ -92,11 +93,12 @@ class OpenAiCompatibleClient {
                 .toFloat()
                 .coerceIn(0.05f, 0.99f)
 
-            template.copy(
-                reasoning = reasoning,
-                confidenceScore = confidence,
-                riskScore = risk,
-            )
-        }.getOrNull()
+                template.copy(
+                    reasoning = reasoning,
+                    confidenceScore = confidence,
+                    riskScore = risk,
+                )
+            }.getOrNull()
+        }
     }
 }

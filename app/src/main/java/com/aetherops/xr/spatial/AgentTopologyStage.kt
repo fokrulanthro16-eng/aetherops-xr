@@ -86,8 +86,8 @@ private class TopologySceneRig(
     val coreRoot: Entity = Entity().apply { setName(CORE_ENTITY_NAME) },
     val coreMaterial: PhysicallyBasedMaterial = PhysicallyBasedMaterial.create(),
     val coreCageMaterial: UnlitMaterial = UnlitMaterial.create(),
-    val outerRingMaterial: UnlitMaterial = UnlitMaterial.create(BlendingMode.TRANSLUCENT),
-    val innerRingMaterial: UnlitMaterial = UnlitMaterial.create(BlendingMode.TRANSLUCENT),
+    val outerRingMaterial: UnlitMaterial = UnlitMaterial.create(BlendingMode.TRANSPARENT),
+    val innerRingMaterial: UnlitMaterial = UnlitMaterial.create(BlendingMode.TRANSPARENT),
     var coreSphere: ModelEntity? = null,
     var coreCage: ModelEntity? = null,
     var outerRing: ModelEntity? = null,
@@ -317,7 +317,7 @@ fun AgentTopologySpatialView(
                     }
                     agentRoot.addChild(bodyMesh)
 
-                    val haloMat = UnlitMaterial.create(BlendingMode.TRANSLUCENT).apply {
+                    val haloMat = UnlitMaterial.create(BlendingMode.ADD).apply {
                         setBaseColor(TopologyTheme.agentColor4(role))
                         setOpacity(0.45f)
                     }
@@ -329,7 +329,7 @@ fun AgentTopologySpatialView(
                     }
                     agentRoot.addChild(haloRing)
 
-                    val tetherMat = UnlitMaterial.create(BlendingMode.TRANSLUCENT).apply {
+                    val tetherMat = UnlitMaterial.create(BlendingMode.ADD).apply {
                         setBaseColor(TopologyTheme.agentColor4(role))
                         setOpacity(0.42f)
                     }
